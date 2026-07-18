@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>250 Classic American Companies — Celebrating America's 250th</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4EC;
+    --ink:#1C1A16;
+    --ink-soft:#847E73;
+    --card:#FFFFFF;
+    --line:#E4DDCC;
+    --accent:#AD4B2C;
+    --accent-soft:#F1E3D9;
+
+    --room-a:#8A7B93; --room-bg:#EDE8EF;
+    --map-a:#5C7A6E; --map-bg:#E6EDE9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces', serif;}
+
+  a{color:inherit;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1100px; margin:0 auto;
+    padding:110px 32px 80px;
+    text-align:center;
+  }
+  .kicker{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:11.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:22px;
+  }
+  .kicker .rule{width:22px; height:1px; background:var(--ink-soft);}
+
+  h1{
+    font-size:clamp(40px, 7vw, 84px);
+    font-weight:400;
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    margin:0 0 26px;
+  }
+  h1 em{font-style:italic; color:var(--accent);}
+
+  .lede{
+    max-width:520px; margin:0 auto 48px;
+    font-size:17px; line-height:1.7;
+    color:var(--ink-soft); font-weight:400;
+  }
+
+  .stats{
+    display:flex; justify-content:center; gap:0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:36px 0;
+  }
+  .stat{
+    flex:1; text-align:center;
+    padding:0 24px;
+    border-left:1px solid var(--line);
+  }
+  .stat:first-child{border-left:none;}
+  .stat b{
+    display:block; font-family:'Fraunces',serif; font-weight:400;
+    font-size:clamp(32px,4vw,44px); line-height:1;
+    margin-bottom:8px;
+  }
+  .stat span{
+    font-size:11px; color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.1em; font-weight:500;
+  }
+
+  /* ---------- Choices ---------- */
+  .choices{
+    max-width:1100px; margin:0 auto;
+    padding:90px 32px 20px;
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:760px){ .choices{grid-template-columns:1fr;} }
+
+  .choice-panel{
+    background:var(--bg);
+    padding:56px 44px;
+    text-decoration:none; color:var(--ink);
+    display:flex; flex-direction:column;
+    transition:background .25s ease;
+    position:relative;
+  }
+  .choice-panel:hover{background:var(--card);}
+
+  .choice-index{
+    font-family:'Fraunces',serif; font-size:13px; color:var(--ink-soft);
+    margin-bottom:34px; letter-spacing:.05em;
+  }
+  .choice-title{
+    font-family:'Fraunces',serif; font-weight:400; font-size:32px;
+    margin-bottom:16px; letter-spacing:-0.01em;
+  }
+  .choice-desc{
+    font-size:14.5px; line-height:1.75; color:var(--ink-soft);
+    margin-bottom:36px; flex-grow:1; max-width:360px;
+  }
+  .choice-cta{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:13px; font-weight:500; letter-spacing:.03em;
+    padding-bottom:4px;
+    border-bottom:1px solid var(--ink);
+    width:fit-content;
+    transition:gap .2s ease, border-color .2s ease;
+  }
+  .choice-panel:hover .choice-cta{gap:16px; border-color:var(--accent); color:var(--accent);}
+
+  .choice-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:28px;}
+  .tag{
+    font-size:10.5px; font-weight:500; color:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:5px 12px; border-radius:999px;
+    letter-spacing:.02em;
+  }
+
+  /* ---------- Criteria (methodology) ---------- */
+  .criteria-section{
+    max-width:1100px; margin:0 auto;
+    padding:110px 32px 40px;
+  }
+  .criteria-kicker{
+    display:flex; align-items:center; gap:18px;
+    margin-bottom:56px;
+  }
+  .criteria-kicker .rule{flex:1; height:1px; background:var(--line);}
+  .criteria-kicker h2{
+    font-size:clamp(26px,3.4vw,36px); font-weight:400; margin:0; white-space:nowrap;
+  }
+  .criteria-intro{
+    max-width:560px; color:var(--ink-soft); font-size:14.5px; line-height:1.7;
+    margin:-32px 0 48px;
+  }
+
+  .criteria-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+  @media (max-width:820px){ .criteria-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .criteria-grid{grid-template-columns:1fr;} }
+
+  .criteria-item{
+    padding:36px 32px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .criteria-num{
+    font-family:'Fraunces',serif; font-size:13px; color:var(--accent);
+    margin-bottom:18px;
+  }
+  .criteria-title{font-size:15px; font-weight:600; margin-bottom:10px;}
+  .criteria-desc{font-size:13px; color:var(--ink-soft); line-height:1.65;}
+
+  footer{
+    max-width:1100px; margin:0 auto;
+    padding:70px 32px 90px;
+    text-align:center;
+    font-size:12.5px; color:var(--ink-soft); line-height:1.7;
+    border-top:1px solid var(--line);
+    margin-top:60px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="kicker"><span class="rule"></span> 1776 – 2026 · America's 250th <span class="rule"></span></div>
+  <h1>250 Classic<br><em>American</em> Companies</h1>
+  <p class="lede">A field guide to America's 250th anniversary — 250 real, currently-operating companies, each traced back to the state it's actually made in.</p>
+
+  <div class="stats">
+    <div class="stat"><b>250</b><span>Companies</span></div>
+    <div class="stat"><b>50</b><span>States</span></div>
+    <div class="stat"><b>10</b><span>Rooms</span></div>
+  </div>
+</div>
+
+<div class="choices">
+
+  <a class="choice-panel" href="rooms.html">
+    <div class="choice-index">01 — Room View</div>
+    <div class="choice-title">Browse by Room</div>
+    <div class="choice-desc">All 250 companies, organized the way you'd actually shop — Bedroom, Bathroom, Kitchen, Pantry, Closet, Garage, and more. Filter by room or search for a specific item.</div>
+    <div class="choice-tags">
+      <span class="tag">10 rooms</span>
+      <span class="tag">Search & filter</span>
+      <span class="tag">Verification status</span>
+    </div>
+    <span class="choice-cta">Browse by Room →</span>
+  </a>
+
+  <a class="choice-panel" href="state-explorer.html">
+    <div class="choice-index">02 — Map View</div>
+    <div class="choice-title">Explore by State</div>
+    <div class="choice-desc">Click any state to see its must-try dishes and every company on this list that's made there — plus a curated "Best of the Best" menu spanning the whole country.</div>
+    <div class="choice-tags">
+      <span class="tag">Interactive map</span>
+      <span class="tag">285 dishes</span>
+      <span class="tag">All 50 states</span>
+    </div>
+    <span class="choice-cta">Explore the Map →</span>
+  </a>
+
+</div>
+
+<div class="criteria-section">
+  <div class="criteria-kicker">
+    <h2>How This List Was Built</h2>
+    <span class="rule"></span>
+  </div>
+  <p class="criteria-intro">Six standards every entry was checked against before it made the cut — including the discipline not to pad the list just to hit a round number.</p>
+
+  <div class="criteria-grid">
+
+    <div class="criteria-item">
+      <div class="criteria-num">01</div>
+      <div class="criteria-title">Verified current location</div>
+      <div class="criteria-desc">Checked for where a brand is manufacturing today — not where it started decades ago. Companies that quietly moved overseas are excluded or flagged.</div>
+    </div>
+
+    <div class="criteria-item">
+      <div class="criteria-num">02</div>
+      <div class="criteria-title">Honest labeling</div>
+      <div class="criteria-desc">"Made in USA," "with imported materials," and "assembled in USA" are three different claims. This directory names the real one.</div>
+    </div>
+
+    <div class="criteria-item">
+      <div class="criteria-num">03</div>
+      <div class="criteria-title">Real price comparison</div>
+      <div class="criteria-desc">Each item is tagged cheaper, same, or higher versus the big-box import equivalent — so the real cost is visible, not hidden.</div>
+    </div>
+
+    <div class="criteria-item">
+      <div class="criteria-num">04</div>
+      <div class="criteria-title">No padding for round numbers</div>
+      <div class="criteria-desc">If no legitimate US-made option exists — dress shirts, light bulbs, work gloves — it's marked as an open gap instead of forced.</div>
+    </div>
+
+    <div class="criteria-item">
+      <div class="criteria-num">05</div>
+      <div class="criteria-title">Traceable to a place</div>
+      <div class="criteria-desc">Every entry names a specific city or state, not just "USA" — connecting directly to the companion Map View.</div>
+    </div>
+
+    <div class="criteria-item">
+      <div class="criteria-num">06</div>
+      <div class="criteria-title">Cross-checked, not copied</div>
+      <div class="criteria-desc">Claims are checked against multiple sources. Several entries have already been corrected or flagged mid-project.</div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  Both pages share the same 250-company dataset and stay in sync.<br>Companies are actively re-verified for current manufacturing status — see the Room View for live verification badges on every entry.
+</footer>
+
+</body>
+</html>

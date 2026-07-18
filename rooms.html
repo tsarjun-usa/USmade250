@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>250 Classic American Companies — Celebrating America's 250th</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F4EC;
+    --ink:#1C1A16;
+    --ink-soft:#847E73;
+    --card:#FFFFFF;
+    --line:#E4DDCC;
+    --radius:14px;
+    --accent:#AD4B2C;
+    --accent-soft:#F1E3D9;
+
+    --bedroom:#8A7B93; --bedroom-bg:#EFEBF1;
+    --bathroom:#5C8478; --bathroom-bg:#E9EFEC;
+    --kitchen:#B5713F; --kitchen-bg:#F3E9DE;
+    --laundry:#6B84A3; --laundry-bg:#EAEEF2;
+    --closet:#A66878; --closet-bg:#F2E9EB;
+    --garage:#6E6A5F; --garage-bg:#EEECE7;
+    --living:#A68A3F; --living-bg:#F3EEDF;
+    --office:#5D7290; --office-bg:#E9EDF1;
+    --pantry:#A5533A; --pantry-bg:#F2E5DF;
+    --furniture:#7A6449; --furniture-bg:#EFEAE2;
+
+    --ok:#4A7A5D; --ok-bg:#E9F1EA;
+    --mid:#4A6D8C; --mid-bg:#E9EEF3;
+    --warn:#B5773C; --warn-bg:#F3EBE0;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,.brand-font{font-family:'Fraunces', serif; font-weight:400;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:64px 24px 40px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(194,55,43,0.10), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(27,58,107,0.12), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(217,164,65,0.14), transparent 50%),
+      var(--bg);
+  }
+  .kicker{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:11.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .kicker .rule{width:22px; height:1px; background:var(--ink-soft);}
+  .methodology-link{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:28px;
+    font-size:12.5px; font-weight:500;
+    color:var(--ink);
+    text-decoration:none;
+    padding-bottom:3px;
+    border-bottom:1px solid var(--ink);
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .methodology-link:hover{color:var(--accent); border-color:var(--accent);}
+  h1{
+    font-size:clamp(34px, 5.5vw, 58px);
+    font-weight:400;
+    margin:0 0 16px;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+  .hero p{
+    max-width:480px;
+    margin:0 auto;
+    color:var(--ink-soft);
+    font-size:16px;
+    line-height:1.65;
+  }
+  .hero-stats{
+    display:flex;
+    justify-content:center;
+    gap:0;
+    margin-top:36px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:26px 0;
+    max-width:420px;
+    margin-left:auto; margin-right:auto;
+  }
+  .hstat{text-align:center; flex:1; border-left:1px solid var(--line); padding:0 12px;}
+  .hstat:first-child{border-left:none;}
+  .hstat b{display:block; font-family:'Fraunces',serif; font-weight:400; font-size:28px;}
+  .hstat span{font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; font-weight:500;}
+
+  /* ---------- Nav ---------- */
+  .nav-wrap{
+    position:sticky; top:0; z-index:30;
+    background:rgba(247,244,236,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:16px 16px;
+  }
+  .nav-inner{
+    max-width:1200px; margin:0 auto;
+    display:flex; gap:22px; flex-wrap:wrap;
+    align-items:center; justify-content:center;
+  }
+  .chip{
+    font-family:'Inter',sans-serif;
+    font-size:13px; font-weight:500;
+    padding:6px 0;
+    border:none;
+    border-bottom:1.5px solid transparent;
+    background:transparent;
+    color:var(--ink-soft);
+    cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .chip:hover{color:var(--ink);}
+  .chip.active{color:var(--ink); border-bottom-color:var(--accent); font-weight:600;}
+
+  .search-box{
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    padding:7px 4px;
+    border:none;
+    border-bottom:1.5px solid var(--line);
+    background:transparent;
+    min-width:180px;
+    color:var(--ink);
+  }
+  .search-box:focus{outline:none; border-color:var(--accent);}
+
+  /* ---------- Rooms ---------- */
+  main{max-width:1200px; margin:0 auto; padding:56px 20px 100px;}
+  .room{margin-bottom:64px; scroll-margin-top:90px;}
+
+  .room-band{
+    display:flex; align-items:baseline; gap:14px;
+    padding-bottom:16px;
+    margin-bottom:24px;
+    border-bottom:1.5px solid var(--ink);
+  }
+  .room[data-room="bedroom"] .room-band{border-bottom-color:var(--bedroom);}
+  .room[data-room="bathroom"] .room-band{border-bottom-color:var(--bathroom);}
+  .room[data-room="kitchen"] .room-band{border-bottom-color:var(--kitchen);}
+  .room[data-room="laundry"] .room-band{border-bottom-color:var(--laundry);}
+  .room[data-room="closet"] .room-band{border-bottom-color:var(--closet);}
+  .room[data-room="garage"] .room-band{border-bottom-color:var(--garage);}
+  .room[data-room="living"] .room-band{border-bottom-color:var(--living);}
+  .room[data-room="office"] .room-band{border-bottom-color:var(--office);}
+  .room[data-room="pantry"] .room-band{border-bottom-color:var(--pantry);}
+  .room[data-room="furniture"] .room-band{border-bottom-color:var(--furniture);}
+
+  .room-emoji{
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    background:var(--card);
+    border:1px solid var(--line);
+  }
+  .room-title{font-family:'Fraunces',serif; font-size:24px; font-weight:500;}
+  .room-count{margin-left:auto; font-size:12px; color:var(--ink-soft); font-weight:500;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:16px;
+  }
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:0 10px 22px rgba(28,26,22,0.07); border-color:#D8CEB8;}
+
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
+  .icon-badge{
+    width:46px; height:46px; border-radius:13px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; flex-shrink:0;
+  }
+  .room[data-room="bedroom"] .icon-badge{background:var(--bedroom-bg);}
+  .room[data-room="bathroom"] .icon-badge{background:var(--bathroom-bg);}
+  .room[data-room="kitchen"] .icon-badge{background:var(--kitchen-bg);}
+  .room[data-room="laundry"] .icon-badge{background:var(--laundry-bg);}
+  .room[data-room="closet"] .icon-badge{background:var(--closet-bg);}
+  .room[data-room="garage"] .icon-badge{background:var(--garage-bg);}
+  .room[data-room="living"] .icon-badge{background:var(--living-bg);}
+  .room[data-room="office"] .icon-badge{background:var(--office-bg);}
+  .room[data-room="pantry"] .icon-badge{background:var(--pantry-bg);}
+  .room[data-room="furniture"] .icon-badge{background:var(--furniture-bg);}
+
+  .state-pill{
+    font-size:10.5px; font-weight:600;
+    padding:4px 9px; border-radius:999px;
+    background:var(--ink); color:var(--bg);
+    white-space:nowrap;
+  }
+
+  .item-name{font-size:15px; font-weight:600; line-height:1.3;}
+  .brand-name{font-size:13px; font-weight:500; color:var(--ink-soft);}
+  .made-in{font-size:12.5px; color:var(--ink-soft); line-height:1.45;}
+
+  .card-bottom{
+    margin-top:auto;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:8px; padding-top:10px; border-top:1px solid var(--line);
+  }
+  .price-pill{
+    font-size:10.5px; font-weight:600;
+    padding:4px 10px; border-radius:999px;
+  }
+  .price-pill.cheaper{color:var(--ok); background:var(--ok-bg);}
+  .price-pill.same{color:var(--mid); background:var(--mid-bg);}
+  .price-pill.higher{color:var(--warn); background:var(--warn-bg);}
+
+  .shop-btn{
+    font-size:12.5px; font-weight:500;
+    color:var(--ink); text-decoration:none;
+    display:flex; align-items:center; gap:4px;
+  }
+  .shop-btn:hover{color:var(--accent);}
+
+  .gap-card{
+    background:repeating-linear-gradient(135deg, var(--bg) 0 10px, var(--card) 10px 20px);
+    border:1.5px dashed var(--line);
+  }
+
+  .legend{
+    max-width:1200px; margin:0 auto; padding:0 20px 8px;
+    display:flex; gap:16px; flex-wrap:wrap;
+    font-size:12px; color:var(--ink-soft); font-weight:600;
+  }
+  .legend span{display:flex; align-items:center; gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .dot.cheaper{background:var(--ok);}
+  .dot.same{background:var(--mid);}
+  .dot.higher{background:var(--warn);}
+
+  footer{
+    text-align:center; padding:34px 20px 60px;
+    font-size:12.5px; color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+
+  .no-results{
+    display:none; text-align:center; padding:60px 20px;
+    color:var(--ink-soft); font-size:14px;
+  }
+
+  @media (prefers-reduced-motion: reduce){ .card, .chip, .shop-btn{transition:none;} }
+  .verify-status{
+    font-size:10.5px; font-weight:600;
+    margin:2px 0 6px; display:flex; align-items:center; gap:4px;
+  }
+  .verify-status.unverified{color:var(--ink-soft); opacity:.75;}
+  .verify-status.verified{color:var(--ok);}
+  .verify-status.flagged{color:var(--warn);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="kicker"><span class="rule"></span> 1776 – 2026 · America's 250th <span class="rule"></span></div>
+  <h1>250 Classic American<br>Companies</h1>
+  <p>Built to mark America's 250th anniversary — 250 real, currently-operating US companies, one per everyday item, each traced back to the state it's actually made in.</p>
+  <div class="hero-stats">
+    <div class="hstat"><b>250</b><span>Companies</span></div>
+    <div class="hstat"><b>10</b><span>Rooms</span></div>
+    <div class="hstat"><b>44</b><span>States</span></div>
+  </div>
+  <a href="index.html" class="methodology-link">See how this list was built →</a>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-inner" id="filterBar">
+    <button class="chip active" data-filter="all">✨ All</button>
+    <button class="chip" data-filter="bedroom">🛏️ Bedroom</button>
+    <button class="chip" data-filter="bathroom">🚿 Bathroom</button>
+    <button class="chip" data-filter="living">🕯️ Living Room</button>
+    <button class="chip" data-filter="kitchen">🍳 Kitchen</button>
+    <button class="chip" data-filter="laundry">🧺 Laundry</button>
+    <button class="chip" data-filter="closet">🧥 Closet</button>
+    <button class="chip" data-filter="garage">🔧 Garage</button>
+    <button class="chip" data-filter="office">🖊️ Office</button>
+    <button class="chip" data-filter="pantry">🥨 Pantry</button>
+    <button class="chip" data-filter="furniture">🪑 Furniture</button>
+    <input class="search-box" id="searchBox" type="text" placeholder="Search item or brand…">
+  </div>
+</div>
+
+<div class="legend">
+  <span><span class="dot cheaper"></span>Cheaper</span>
+  <span><span class="dot same"></span>Same price</span>
+  <span><span class="dot higher"></span>Higher price</span>
+</div>
+
+<main>
+
+  <section class="room" data-room="bedroom">
+    <div class="room-band">
+      <div class="room-emoji">🛏️</div>
+      <div class="room-title">Bedroom</div>
+      <div class="room-count">9 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="bed sheets authenticity50">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">NJ</span></div>
+        <div class="item-name">Percale Bed Sheets</div>
+        <div class="brand-name">Authenticity50</div>
+        <div class="made-in">Carolina cotton, cut & sewn in New Jersey</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://authenticity50.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bed sheets red land cotton">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">AL</span></div>
+        <div class="item-name">Farm Cotton Sheets</div>
+        <div class="brand-name">Red Land Cotton</div>
+        <div class="made-in">Alabama-grown, GA & SC finished</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.redlandcotton.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="blankets brahms mount">
+        <div class="card-top"><div class="icon-badge">🧶</div><span class="state-pill">ME</span></div>
+        <div class="item-name">Woven Cotton Blanket</div>
+        <div class="brand-name">Brahms Mount</div>
+        <div class="made-in">Hand-woven on antique looms in Maine since 1983 — acquired in 2022 by Faribault Mill, a Minnesota woolen mill weaving since 1865; still made at the Maine mill</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.brahmsmount.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pillows authenticity50">
+        <div class="card-top"><div class="icon-badge">☁️</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Custom Comfort Pillow</div>
+        <div class="brand-name">Authenticity50</div>
+        <div class="made-in">Cut, sewn & filled under one roof</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://authenticity50.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="mattress brooklyn bedding">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">AZ</span></div>
+        <div class="item-name">Hybrid Mattress</div>
+        <div class="brand-name">Brooklyn Bedding</div>
+        <div class="made-in">Made in their own Arizona factory</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.brooklynbedding.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="mattress corsicana">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Value Mattress</div>
+        <div class="brand-name">Corsicana</div>
+        <div class="made-in">376k sq ft Texas HQ factory</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.corsicana.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="mattress topper frankenmuth woolen mill">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Wool Mattress Topper</div>
+        <div class="brand-name">Frankenmuth Woolen Mill</div>
+        <div class="made-in">4th-generation family mill, Frankenmuth, Michigan since 1894</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://frankenmuthwoolenmill.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="mattress topper my green mattress">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Organic Mattress Topper</div>
+        <div class="brand-name">My Green Mattress</div>
+        <div class="made-in">Family-owned factory in La Grange, Illinois</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://mygreenmattress.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="duvet white lotus home">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">NJ</span></div>
+        <div class="item-name">Organic Wool & Cotton Duvets</div>
+        <div class="brand-name">White Lotus Home</div>
+        <div class="made-in">Handcrafted in New Brunswick, New Jersey since 1981, GOTS-certified</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.whitelotushome.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="bathroom">
+    <div class="room-band">
+      <div class="room-emoji">🚿</div>
+      <div class="room-title">Bathroom</div>
+      <div class="room-count">21 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="bath towels american blossom">
+        <div class="card-top"><div class="icon-badge">🛁</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Bath Towels</div>
+        <div class="brand-name">American Blossom Linens</div>
+        <div class="made-in">West Texas organic cotton, sewn in USA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://americanblossomlinens.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bath towels red land cotton">
+        <div class="card-top"><div class="icon-badge">🛁</div><span class="state-pill">AL</span></div>
+        <div class="item-name">Bath Towels</div>
+        <div class="brand-name">Red Land Cotton</div>
+        <div class="made-in">Alabama cotton, GA/SC finishing</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.redlandcotton.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bath towels 1888 mills">
+        <div class="card-top"><div class="icon-badge">🛁</div><span class="state-pill">GA</span></div>
+        <div class="item-name">Bath Towels (Wholesale-Grade)</div>
+        <div class="brand-name">1888 Mills</div>
+        <div class="made-in">Griffin, Georgia — nearly all quality US-made bath towels trace back to this one mill</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.1888mills.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="shower curtain matouk">
+        <div class="card-top"><div class="icon-badge">🚿</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Shower Curtains</div>
+        <div class="brand-name">Matouk</div>
+        <div class="made-in">Fall River, Massachusetts</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.matouk.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="shower curtain bean products">
+        <div class="card-top"><div class="icon-badge">🚿</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Organic Cotton & Hemp Shower Curtains</div>
+        <div class="brand-name">Bean Products</div>
+        <div class="made-in">Sewn by hand in Chicago, Illinois</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.beanproducts.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="toothpaste toms of maine">
+        <div class="card-top"><div class="icon-badge">🪥</div><span class="state-pill">ME</span></div>
+        <div class="item-name">Toothpaste</div>
+        <div class="brand-name">Tom's of Maine</div>
+        <div class="made-in">Made in Kennebunk since 1970</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://www.tomsofmaine.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="toothbrush toms of maine">
+        <div class="card-top"><div class="icon-badge">🪥</div><span class="state-pill">ME</span></div>
+        <div class="item-name">Toothbrush</div>
+        <div class="brand-name">Tom's of Maine</div>
+        <div class="made-in">Plant-based handle, USA-made</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.tomsofmaine.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="razor blades personna">
+        <div class="card-top"><div class="icon-badge">🪒</div><span class="state-pill">USA</span></div>
+        <div class="item-name">Razor Blades</div>
+        <div class="brand-name">Personna</div>
+        <div class="made-in">USA-made from imported steel</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.personna.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="safety razor western razor co">
+        <div class="card-top"><div class="icon-badge">🪒</div><span class="state-pill">USA</span></div>
+        <div class="item-name">Reusable Safety Razor</div>
+        <div class="brand-name">Western Razor Co.</div>
+        <div class="made-in">All-metal, zero plastic</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher upfront</span><a class="shop-btn" href="https://www.westernrazor.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="hand soap mrs meyers method">
+        <div class="card-top"><div class="icon-badge">🧼</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Hand Soap</div>
+        <div class="brand-name">Mrs. Meyer's / method</div>
+        <div class="made-in">LEED-Platinum plant, Chicago</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://www.mrsmeyers.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bar soap duke cannon">
+        <div class="card-top"><div class="icon-badge">🧼</div><span class="state-pill">USA</span></div>
+        <div class="item-name">Bar Soap</div>
+        <div class="brand-name">Duke Cannon</div>
+        <div class="made-in">Manufactured in the USA, veteran-founded</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.dukecannon.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bar soap dr squatch">
+        <div class="card-top"><div class="icon-badge">🧼</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Natural Bar Soap</div>
+        <div class="brand-name">Dr. Squatch</div>
+        <div class="made-in">Handmade in California, cold-processed</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://drsquatch.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="razor gillette">
+        <div class="card-top"><div class="icon-badge">🪒</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Razors</div>
+        <div class="brand-name">Gillette</div>
+        <div class="made-in">Manufactured at their South Boston, Massachusetts plant</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://gillette.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="toilet paper scott">
+        <div class="card-top"><div class="icon-badge">🧻</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Toilet Paper</div>
+        <div class="brand-name">Scott (Kimberly-Clark)</div>
+        <div class="made-in">Multiple Wisconsin mills</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.scottbrand.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="shampoo body wash duke cannon">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">USA</span></div>
+        <div class="item-name">2-in-1 Shampoo & Body Wash</div>
+        <div class="brand-name">Duke Cannon</div>
+        <div class="made-in">Manufactured in the USA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.dukecannon.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="shampoo bar chagrin valley">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Shampoo Bars & Deodorant</div>
+        <div class="brand-name">Chagrin Valley Soap & Salve</div>
+        <div class="made-in">Handmade in Solon, Ohio</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://www.chagrinvalleysoapandsalve.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="toilet paper charmin">
+        <div class="card-top"><div class="icon-badge">🧻</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Toilet Paper</div>
+        <div class="brand-name">Charmin</div>
+        <div class="made-in">P&G, multiple Ohio & Pennsylvania plants</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.charmin.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="hand sanitizer purell">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Hand Sanitizer</div>
+        <div class="brand-name">Purell (GOJO)</div>
+        <div class="made-in">Invented and made in Akron, Ohio</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.gojo.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="bandages band aid">
+        <div class="card-top"><div class="icon-badge">🩹</div><span class="state-pill">NJ</span></div>
+        <div class="item-name">Adhesive Bandages</div>
+        <div class="brand-name">Band-Aid</div>
+        <div class="made-in">Johnson & Johnson, New Brunswick, New Jersey heritage</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.band-aid.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="tissues kleenex">
+        <div class="card-top"><div class="icon-badge">🤧</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Facial Tissues</div>
+        <div class="brand-name">Kleenex (Kimberly-Clark)</div>
+        <div class="made-in">Wisconsin mills</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.kleenex.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="deodorant primally pure">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Natural Deodorant</div>
+        <div class="brand-name">Primally Pure</div>
+        <div class="made-in">Handcrafted in Southern California</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://primallypure.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="living">
+    <div class="room-band">
+      <div class="room-emoji">🕯️</div>
+      <div class="room-title">Living Room</div>
+      <div class="room-count">16 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="wagon radio flyer">
+        <div class="card-top"><div class="icon-badge">🛞</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Classic Red Wagon</div>
+        <div class="brand-name">Radio Flyer</div>
+        <div class="made-in">Chicago, Illinois since 1917</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.radioflyer.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="toys little tikes">
+        <div class="card-top"><div class="icon-badge">🧸</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Outdoor Play Toys</div>
+        <div class="brand-name">Little Tikes</div>
+        <div class="made-in">Hudson, Ohio since 1970</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.littletikes.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="toy slinky">
+        <div class="card-top"><div class="icon-badge">🌀</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Slinky</div>
+        <div class="brand-name">James Industries</div>
+        <div class="made-in">Hollidaysburg, Pennsylvania since 1945</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.slinkytoys.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="wiffle ball">
+        <div class="card-top"><div class="icon-badge">⚾</div><span class="state-pill">CT</span></div>
+        <div class="item-name">Wiffle Ball & Bat</div>
+        <div class="brand-name">Wiffle Ball, Inc.</div>
+        <div class="made-in">Shelton, Connecticut since 1953, still family-owned</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://wiffle.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="bb gun daisy">
+        <div class="card-top"><div class="icon-badge">🎯</div><span class="state-pill">AR</span></div>
+        <div class="item-name">Red Ryder BB Gun</div>
+        <div class="brand-name">Daisy</div>
+        <div class="made-in">Rogers, Arkansas</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://daisy.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="football wilson">
+        <div class="card-top"><div class="icon-badge">🏈</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Footballs</div>
+        <div class="brand-name">Wilson</div>
+        <div class="made-in">Every NFL football is hand-stitched in Ada, Ohio — the 'Football Capital of the World'</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.wilson.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="candles yankee candle">
+        <div class="card-top"><div class="icon-badge">🕯️</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Scented Candles</div>
+        <div class="brand-name">Yankee Candle</div>
+        <div class="made-in">Master chandlers, Massachusetts</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.yankeecandle.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="throw blanket pendleton">
+        <div class="card-top"><div class="icon-badge">🧣</div><span class="state-pill">OR</span></div>
+        <div class="item-name">Wool Throw Blanket</div>
+        <div class="brand-name">Pendleton</div>
+        <div class="made-in">Woven in their own American mills for over a century</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.pendleton-usa.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="throw blanket american blanket company">
+        <div class="card-top"><div class="icon-badge">🧣</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Fleece & Cotton Throws</div>
+        <div class="brand-name">American Blanket Company</div>
+        <div class="made-in">Fall River, Massachusetts</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.americanblanketcompany.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="throw blanket denali home collection">
+        <div class="card-top"><div class="icon-badge">🧣</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Ultra-Soft Fleece Throws</div>
+        <div class="brand-name">Denali Home Collection</div>
+        <div class="made-in">Designed & manufactured in Janetville, Michigan</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Denali+Home+Collection+throws+Michigan" target="_blank" rel="noopener">Search →</a></div>
+      </div>
+
+      <div class="card" data-name="wool blankets faribault mill">
+        <div class="card-top"><div class="icon-badge">🧣</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Woolen Blankets & Throws</div>
+        <div class="brand-name">Faribault Mill</div>
+        <div class="made-in">Faribault, Minnesota — vertically integrated woolen mill weaving since 1865</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.faribaultmill.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="decor wendell august forge">
+        <div class="card-top"><div class="icon-badge">🔨</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Hand-Forged Home Accents</div>
+        <div class="brand-name">Wendell August Forge</div>
+        <div class="made-in">Grove City, Pennsylvania since 1923</div>
+        <div class="verify-status verified">✅ Verified — active, thriving, runs own America's 250th collection</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.wendellaugust.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="lighting framburg">
+        <div class="card-top"><div class="icon-badge">💡</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Lamps & Light Fixtures</div>
+        <div class="brand-name">Framburg</div>
+        <div class="made-in">Designed & handcrafted in Bellwood, Illinois since 1905</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.framburg.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="rug rhody rug">
+        <div class="card-top"><div class="icon-badge">🧵</div><span class="state-pill">RI</span></div>
+        <div class="item-name">Braided Area Rugs</div>
+        <div class="brand-name">Rhody Rug</div>
+        <div class="made-in">Family-owned factory in Lincoln, Rhode Island</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.rhodyrug.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="carpet shaw industries">
+        <div class="card-top"><div class="icon-badge">🧵</div><span class="state-pill">GA</span></div>
+        <div class="item-name">Carpet & Flooring</div>
+        <div class="brand-name">Shaw Industries</div>
+        <div class="made-in">Dalton, Georgia — the historic carpet-manufacturing capital of the US</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://shawfloors.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card gap-card" data-name="light bulbs gap">
+        <div class="card-top"><div class="icon-badge">💡</div><span class="state-pill">—</span></div>
+        <div class="item-name">Light Bulbs</div>
+        <div class="brand-name">Confirmed gap — none exist</div>
+        <div class="made-in">Last US incandescent plant closed 2016 (PA); last LED assembly plants closed 2019. Every major brand is now imported.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="kitchen">
+    <div class="room-band">
+      <div class="room-emoji">🍳</div>
+      <div class="room-title">Kitchen</div>
+      <div class="room-count">24 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="cast iron lodge">
+        <div class="card-top"><div class="icon-badge">🍳</div><span class="state-pill">TN</span></div>
+        <div class="item-name">Cast Iron Skillet</div>
+        <div class="brand-name">Lodge</div>
+        <div class="made-in">South Pittsburg foundry since 1896</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill cheaper">Cheaper</span><a class="shop-btn" href="https://www.lodgecastiron.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="stainless cookware all-clad">
+        <div class="card-top"><div class="icon-badge">🍲</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Stainless Cookware</div>
+        <div class="brand-name">All-Clad</div>
+        <div class="made-in">Bonded steel, Canonsburg</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.all-clad.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="kitchen knives rada cutlery">
+        <div class="card-top"><div class="icon-badge">🔪</div><span class="state-pill">IA</span></div>
+        <div class="item-name">Kitchen Knives</div>
+        <div class="brand-name">Rada Cutlery</div>
+        <div class="made-in">Family-owned, Waverly since 1948</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill cheaper">Cheaper</span><a class="shop-btn" href="https://www.radacutlery.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="kitchen utensils nordic ware">
+        <div class="card-top"><div class="icon-badge">🥄</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Kitchen Utensils</div>
+        <div class="brand-name">Nordic Ware</div>
+        <div class="made-in">Minneapolis, Minnesota</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.nordicware.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="wood utensils earlywood">
+        <div class="card-top"><div class="icon-badge">🥢</div><span class="state-pill">MT</span></div>
+        <div class="item-name">Wood Cooking Utensils</div>
+        <div class="brand-name">Earlywood</div>
+        <div class="made-in">Handcrafted in Red Lodge</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://earlywoodco.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="cutting board john boos">
+        <div class="card-top"><div class="icon-badge">🪵</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Butcher Block Board</div>
+        <div class="brand-name">John Boos & Co.</div>
+        <div class="made-in">Effingham, Illinois since 1887</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.johnboos.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="glassware anchor hocking">
+        <div class="card-top"><div class="icon-badge">🥛</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Glassware & Storage</div>
+        <div class="brand-name">Anchor Hocking</div>
+        <div class="made-in">Lancaster, Ohio, 120+ years</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.anchorhocking.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bakeware usa pan">
+        <div class="card-top"><div class="icon-badge">🧁</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Bakeware</div>
+        <div class="brand-name">USA Pan</div>
+        <div class="made-in">Pittsburgh, Pennsylvania</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://www.usapan.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="paper towels bounty georgia pacific">
+        <div class="card-top"><div class="icon-badge">🧻</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Paper Towels</div>
+        <div class="brand-name">Bounty / Georgia-Pacific</div>
+        <div class="made-in">Plants in PA, GA, WI, MO, CA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.bounty.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="dish towels country cottons">
+        <div class="card-top"><div class="icon-badge">🍽️</div><span class="state-pill">NC</span></div>
+        <div class="item-name">Kitchen Dish Towels</div>
+        <div class="brand-name">Country Cottons</div>
+        <div class="made-in">Family mill in Star, NC</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Country+Cottons+Star+NC+towels" target="_blank" rel="noopener">Search →</a></div>
+      </div>
+
+      <div class="card" data-name="dinnerware fiesta">
+        <div class="card-top"><div class="icon-badge">🍽️</div><span class="state-pill">WV</span></div>
+        <div class="item-name">Dinnerware</div>
+        <div class="brand-name">Fiesta Dinnerware</div>
+        <div class="made-in">Newell, WV since the 1800s, 500M+ pieces sold</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.fiestafactorydirect.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="blender vitamix">
+        <div class="card-top"><div class="icon-badge">🧃</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Blender</div>
+        <div class="brand-name">Vitamix</div>
+        <div class="made-in">Olmsted Township, Ohio, family-owned since 1921</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.vitamix.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="glassware pyrex">
+        <div class="card-top"><div class="icon-badge">🥛</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Glass Bakeware</div>
+        <div class="brand-name">Pyrex</div>
+        <div class="made-in">Charleroi, Pennsylvania</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.pyrexhome.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="dinnerware corelle">
+        <div class="card-top"><div class="icon-badge">🍽️</div><span class="state-pill">NC</span></div>
+        <div class="item-name">Break-Resistant Dinnerware</div>
+        <div class="brand-name">Corelle</div>
+        <div class="made-in">Rocky Mount, North Carolina</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.corelle.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="drinkware tervis">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">FL</span></div>
+        <div class="item-name">Insulated Tumblers</div>
+        <div class="brand-name">Tervis</div>
+        <div class="made-in">North Venice, Florida since 1946</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.tervis.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="storage rubbermaid">
+        <div class="card-top"><div class="icon-badge">📦</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Food Storage Containers</div>
+        <div class="brand-name">Rubbermaid</div>
+        <div class="made-in">Wooster, Ohio</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.rubbermaid.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="bags ziploc">
+        <div class="card-top"><div class="icon-badge">🧊</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Ziploc Storage Bags</div>
+        <div class="brand-name">Ziploc (S.C. Johnson)</div>
+        <div class="made-in">Racine, Wisconsin</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.ziploc.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="foil reynolds wrap">
+        <div class="card-top"><div class="icon-badge">🧻</div><span class="state-pill">KY</span></div>
+        <div class="item-name">Aluminum Foil</div>
+        <div class="brand-name">Reynolds Wrap</div>
+        <div class="made-in">Louisville, Kentucky</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.reynoldsbrands.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="coffee maker bunn">
+        <div class="card-top"><div class="icon-badge">☕</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Drip Coffee Maker</div>
+        <div class="brand-name">BUNN</div>
+        <div class="made-in">Springfield, Illinois & Creston, Iowa — assembled with foreign & domestic parts</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.bunn.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="glass cleaner windex">
+        <div class="card-top"><div class="icon-badge">🪟</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Glass Cleaner</div>
+        <div class="brand-name">Windex (S.C. Johnson)</div>
+        <div class="made-in">Racine, Wisconsin</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.windex.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="stand mixer kitchenaid">
+        <div class="card-top"><div class="icon-badge">🥣</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Stand Mixer</div>
+        <div class="brand-name">KitchenAid</div>
+        <div class="made-in">Assembled in Greenville, Ohio — note: only the stand mixer, not their other appliances</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.kitchenaid.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="blender blendtec">
+        <div class="card-top"><div class="icon-badge">🧃</div><span class="state-pill">UT</span></div>
+        <div class="item-name">High-Power Blender</div>
+        <div class="brand-name">Blendtec</div>
+        <div class="made-in">Engineered & assembled in Orem, Utah, including US-made motors</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.blendtec.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="juicer champion">
+        <div class="card-top"><div class="icon-badge">🧃</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Masticating Juicer</div>
+        <div class="brand-name">Champion Juicer (Plastaket Mfg.)</div>
+        <div class="made-in">Family-run in Lodi, CA — parent company Plastaket still active per BBB/Crunchbase, but the official site now mainly shows a parts retailer; verify before ordering</div>
+        <div class="verify-status flagged">⚠️ Flagged — company active, but website is confusing/parts-only</div>
+        <div class="card-bottom"><span class="price-pill same">Uncertain</span><a class="shop-btn" href="https://www.bbb.org/us/ca/lodi/profile/juicers/plastaket-manufacturing-company-inc-1156-35002713" target="_blank" rel="noopener">Verify →</a></div>
+      </div>
+
+      <div class="card gap-card" data-name="toaster gap">
+        <div class="card-top"><div class="icon-badge">🍞</div><span class="state-pill">—</span></div>
+        <div class="item-name">Toasters</div>
+        <div class="brand-name">Confirmed gap — none exist</div>
+        <div class="made-in">No major toaster brand is currently manufactured in the United States</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="laundry">
+    <div class="room-band">
+      <div class="room-emoji">🧺</div>
+      <div class="room-title">Laundry & Cleaning</div>
+      <div class="room-count">10 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="laundry detergent tide">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Laundry Detergent</div>
+        <div class="brand-name">Tide</div>
+        <div class="made-in">Lima, Ohio plant</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://tide.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="dish soap mrs meyers method">
+        <div class="card-top"><div class="icon-badge">🫧</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Dish Soap</div>
+        <div class="brand-name">Mrs. Meyer's / method</div>
+        <div class="made-in">South Side Chicago plant</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://www.mrsmeyers.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="dish detergent dawn">
+        <div class="card-top"><div class="icon-badge">🫧</div><span class="state-pill">WV</span></div>
+        <div class="item-name">Dish Detergent</div>
+        <div class="brand-name">Dawn</div>
+        <div class="made-in">Tabler Station, West Virginia</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://dawn-dish.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="drying rack pennsylvania woodworks">
+        <div class="card-top"><div class="icon-badge">🪵</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Wooden Drying Racks & Clothespins</div>
+        <div class="brand-name">Pennsylvania Woodworks</div>
+        <div class="made-in">Small family business, Allegheny foothills, Pennsylvania</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.pennsylvania-woodworks.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="laundry basket sterilite">
+        <div class="card-top"><div class="icon-badge">🧺</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Laundry Baskets & Storage</div>
+        <div class="brand-name">Sterilite</div>
+        <div class="made-in">Townsend, Massachusetts since 1972</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.sterilite.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ironing center iron a way">
+        <div class="card-top"><div class="icon-badge">👔</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Built-In Ironing Centers</div>
+        <div class="brand-name">Iron-A-Way</div>
+        <div class="made-in">Morton, Illinois</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.ironaway.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="detergent gain">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Laundry Detergent</div>
+        <div class="brand-name">Gain</div>
+        <div class="made-in">P&G plant, Lima, Ohio</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://gain.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="bleach clorox">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Bleach</div>
+        <div class="brand-name">Clorox</div>
+        <div class="made-in">Oakland, California headquartered, multiple US plants</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.clorox.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="stain remover iron out">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">USA</span></div>
+        <div class="item-name">Rust & Stain Remover</div>
+        <div class="brand-name">Iron OUT (Summit Brands)</div>
+        <div class="made-in">Made in the USA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://summitbrands.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="trash bags hefty">
+        <div class="card-top"><div class="icon-badge">🗑️</div><span class="state-pill">USA</span></div>
+        <div class="item-name">Trash Bags</div>
+        <div class="brand-name">Hefty</div>
+        <div class="made-in">Multiple US plants</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.hefty.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="closet">
+    <div class="room-band">
+      <div class="room-emoji">🧥</div>
+      <div class="room-title">Closet</div>
+      <div class="room-count">22 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="tshirts hoodies american giant">
+        <div class="card-top"><div class="icon-badge">👕</div><span class="state-pill">CA</span></div>
+        <div class="item-name">T-Shirts & Hoodies</div>
+        <div class="brand-name">American Giant</div>
+        <div class="made-in">SF Bay Area, LA & NC factories</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.american-giant.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="jeans round house">
+        <div class="card-top"><div class="icon-badge">👖</div><span class="state-pill">OK</span></div>
+        <div class="item-name">Jeans — Best Value</div>
+        <div class="brand-name">Round House</div>
+        <div class="made-in">Shawnee, Oklahoma since 1903</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill cheaper">Cheapest</span><a class="shop-btn" href="https://www.round-house.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="jeans dearborn denim">
+        <div class="card-top"><div class="icon-badge">👖</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Jeans</div>
+        <div class="brand-name">Dearborn Denim</div>
+        <div class="made-in">Chicago, Illinois</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Comparable</span><a class="shop-btn" href="https://dearborndenim.us" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="work pants carhartt">
+        <div class="card-top"><div class="icon-badge">👖</div><span class="state-pill">KY</span></div>
+        <div class="item-name">Duck Double-Front Dungaree</div>
+        <div class="brand-name">Carhartt (specific styles only)</div>
+        <div class="made-in">Only the B01 dungaree & J140 jacket are US-sewn — most Carhartt is now imported, check the label</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.carhartt.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="socks fox river mills">
+        <div class="card-top"><div class="icon-badge">🧦</div><span class="state-pill">IA</span></div>
+        <div class="item-name">Socks (Alternative)</div>
+        <div class="brand-name">Fox River Mills</div>
+        <div class="made-in">Hosiery mill in Osage, Iowa since 1900</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.foxrivermills.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="socks wigwam">
+        <div class="card-top"><div class="icon-badge">🧦</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Socks</div>
+        <div class="brand-name">Wigwam</div>
+        <div class="made-in">Sheboygan, Wisconsin since 1905</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://www.wigwam.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="leather belt hanks belts">
+        <div class="card-top"><div class="icon-badge">👔</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Leather Belt</div>
+        <div class="brand-name">Hanks Belts</div>
+        <div class="made-in">Elmira, New York</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.hanksbelts.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="work boots thorogood">
+        <div class="card-top"><div class="icon-badge">🥾</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Work Boots — Best Value</div>
+        <div class="brand-name">Thorogood</div>
+        <div class="made-in">Union-made, Merrill since 1892</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher upfront</span><a class="shop-btn" href="https://thorogoodusa.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="work boots red wing">
+        <div class="card-top"><div class="icon-badge">🥾</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Heritage Work Boots</div>
+        <div class="brand-name">Red Wing Heritage</div>
+        <div class="made-in">Red Wing, MN since 1905</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.redwingheritage.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="handbags maruca design">
+        <div class="card-top"><div class="icon-badge">👜</div><span class="state-pill">CO</span></div>
+        <div class="item-name">Fabric Crossbody & Handbags</div>
+        <div class="brand-name">Maruca Design</div>
+        <div class="made-in">Hand cut & sewn near Denver, Colorado</div>
+        <div class="verify-status verified">✅ Verified — active site, current 2025-2026 customer reviews</div>
+        <div class="card-bottom"><span class="price-pill higher">Comparable</span><a class="shop-btn" href="https://marucadesign.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sneakers new balance">
+        <div class="card-top"><div class="icon-badge">👟</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Running Sneakers</div>
+        <div class="brand-name">New Balance</div>
+        <div class="made-in">Boston, Massachusetts — select styles made in the USA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.newbalance.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="dress shoes allen edmonds">
+        <div class="card-top"><div class="icon-badge">👞</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Dress Shoes</div>
+        <div class="brand-name">Allen Edmonds</div>
+        <div class="made-in">Port Washington, Wisconsin since 1922</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.allenedmonds.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="sunglasses randolph engineering">
+        <div class="card-top"><div class="icon-badge">🕶️</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Aviator Sunglasses</div>
+        <div class="brand-name">Randolph Engineering</div>
+        <div class="made-in">Randolph, Massachusetts — makes the actual aviators issued to US military pilots</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://randolphusa.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="backpack duluth pack">
+        <div class="card-top"><div class="icon-badge">🎒</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Canvas Backpacks & Bags</div>
+        <div class="brand-name">Duluth Pack</div>
+        <div class="made-in">Duluth, Minnesota since 1882</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://duluthpack.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="wallet buffalo billfold">
+        <div class="card-top"><div class="icon-badge">👛</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Bison Leather Wallets</div>
+        <div class="brand-name">Buffalo Billfold Co.</div>
+        <div class="made-in">Handcrafted in Worthington, Minnesota since 1972</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://buffalobillfoldcompany.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="wallet ashland leather">
+        <div class="card-top"><div class="icon-badge">👛</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Horween Leather Wallets</div>
+        <div class="brand-name">Ashland Leather</div>
+        <div class="made-in">Handmade in Chicago using Horween leather, tanned there since 1905</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://ashlandleather.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="necktie beau ties of vermont">
+        <div class="card-top"><div class="icon-badge">👔</div><span class="state-pill">VT</span></div>
+        <div class="item-name">Neckties & Bow Ties</div>
+        <div class="brand-name">Beau Ties of Vermont</div>
+        <div class="made-in">Handmade in Vermont since 1993 — silk itself is imported since the US isn't a silk producer, but cutting & sewing is domestic</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.beautiesltd.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pocket knife chris reeve">
+        <div class="card-top"><div class="icon-badge">🔪</div><span class="state-pill">ID</span></div>
+        <div class="item-name">Premium Pocket Knives</div>
+        <div class="brand-name">Chris Reeve Knives</div>
+        <div class="made-in">Boise, Idaho since 1989 — "the Rolex of EDC knives"</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://chrisreeve.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pocket knife wr case">
+        <div class="card-top"><div class="icon-badge">🔪</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Classic Pocket Knives</div>
+        <div class="brand-name">W.R. Case & Sons</div>
+        <div class="made-in">Bradford, Pennsylvania since 1889</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.wrcase.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="watch vortic">
+        <div class="card-top"><div class="icon-badge">⌚</div><span class="state-pill">CO</span></div>
+        <div class="item-name">Restored Antique Watches</div>
+        <div class="brand-name">Vortic Watch Co.</div>
+        <div class="made-in">Fort Collins, Colorado — rebuilds antique American pocket watch movements into modern wristwatches</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://vorticwatches.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="watch lum-tec">
+        <div class="card-top"><div class="icon-badge">⌚</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Rugged Handcrafted Watches</div>
+        <div class="brand-name">Lüm-Tec</div>
+        <div class="made-in">Handcrafted in Cleveland, Ohio, surgical-grade steel cases</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.lum-tec.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card gap-card" data-name="dress shirts gap">
+        <div class="card-top"><div class="icon-badge">👔</div><span class="state-pill">—</span></div>
+        <div class="item-name">Dress Shirts & Tailored Pants</div>
+        <div class="brand-name">Real gap in this category</div>
+        <div class="made-in">Only premium survivors exist (TN, NJ), $100–275, no budget option yet</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="garage">
+    <div class="room-band">
+      <div class="room-emoji">🔧</div>
+      <div class="room-title">Garage & Tools</div>
+      <div class="room-count">17 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="screwdrivers pliers channellock">
+        <div class="card-top"><div class="icon-badge">🔧</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Screwdrivers & Pliers</div>
+        <div class="brand-name">Channellock</div>
+        <div class="made-in">Meadville, PA since 1886</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://shop.channellock.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="hammers estwing">
+        <div class="card-top"><div class="icon-badge">🔨</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Hammers & Hatchets</div>
+        <div class="brand-name">Estwing</div>
+        <div class="made-in">Rockford, Illinois since 1923</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.estwing.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="wrenches pliers klein tools">
+        <div class="card-top"><div class="icon-badge">🔧</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Wrenches & Pliers</div>
+        <div class="brand-name">Klein Tools</div>
+        <div class="made-in">IL, NY & TX plants, 100+ years</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Pro-grade</span><a class="shop-btn" href="https://www.kleintools.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="grill weber kettle">
+        <div class="card-top"><div class="icon-badge">🔥</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Kettle & Summit Grills</div>
+        <div class="brand-name">Weber</div>
+        <div class="made-in">Palatine & Huntley, Illinois — note: Spirit II line is made in China, so check the model</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.weber.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="tools craftsman">
+        <div class="card-top"><div class="icon-badge">🔧</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Mechanics Tools</div>
+        <div class="brand-name">Craftsman</div>
+        <div class="made-in">New plant in Fort Worth, Texas — check specific product line</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.craftsman.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="cooler igloo">
+        <div class="card-top"><div class="icon-badge">🧊</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Coolers</div>
+        <div class="brand-name">Igloo</div>
+        <div class="made-in">Katy, Texas since 1947</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.igloocoolers.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="cooler yeti">
+        <div class="card-top"><div class="icon-badge">🧊</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Hard Coolers & Drinkware</div>
+        <div class="brand-name">YETI</div>
+        <div class="made-in">Austin, Texas — assembly & some manufacturing, check specific product</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.yeti.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="cooler bison">
+        <div class="card-top"><div class="icon-badge">🧊</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Hard & Soft Coolers</div>
+        <div class="brand-name">Bison Coolers</div>
+        <div class="made-in">100% US-made, components sourced from TX, CO & CA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.bisoncoolers.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="cooler coleman">
+        <div class="card-top"><div class="icon-badge">🧊</div><span class="state-pill">KS</span></div>
+        <div class="item-name">Hard Coolers</div>
+        <div class="brand-name">Coleman</div>
+        <div class="made-in">Founded in Wichita, Kansas — "Made in USA" models assembled there with domestic & foreign parts</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.coleman.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="flashlight maglite">
+        <div class="card-top"><div class="icon-badge">🔦</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Flashlights</div>
+        <div class="brand-name">Maglite</div>
+        <div class="made-in">Entire line built in Ontario, CA since 1979</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://maglite.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="hand tools milwaukee tool">
+        <div class="card-top"><div class="icon-badge">🔧</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Pliers & Screwdrivers</div>
+        <div class="brand-name">Milwaukee Tool</div>
+        <div class="made-in">New 95,000 sq ft plant in West Bend, WI since 2022 — rest of the lineup is made globally, so check the specific tool</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Pro-grade</span><a class="shop-btn" href="https://www.milwaukeetool.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="flashlight streamlight">
+        <div class="card-top"><div class="icon-badge">🔦</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Tactical & EDC Flashlights</div>
+        <div class="brand-name">Streamlight</div>
+        <div class="made-in">Assembled at their Eagleville, PA plant — components largely sourced from China</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.streamlight.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="batteries duracell">
+        <div class="card-top"><div class="icon-badge">🔋</div><span class="state-pill">TN</span></div>
+        <div class="item-name">Batteries</div>
+        <div class="brand-name">Duracell</div>
+        <div class="made-in">Cleveland, Tennessee</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.duracell.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="wheelbarrow true temper">
+        <div class="card-top"><div class="icon-badge">🛠️</div><span class="state-pill">USA</span></div>
+        <div class="item-name">Wheelbarrows & Yard Carts</div>
+        <div class="brand-name">True Temper (AMES)</div>
+        <div class="made-in">Roughly 85% of all wheelbarrows sold in the US & Canada are made by this one company</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.homebyames.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="insect repellent off">
+        <div class="card-top"><div class="icon-badge">🦟</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Insect Repellent</div>
+        <div class="brand-name">Off! (S.C. Johnson)</div>
+        <div class="made-in">Racine, Wisconsin</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.off.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="garden tool cobrahead">
+        <div class="card-top"><div class="icon-badge">🌱</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Weeder & Cultivator</div>
+        <div class="brand-name">CobraHead</div>
+        <div class="made-in">Cambridge, Wisconsin</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.cobrahead.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="garden tools uniontools">
+        <div class="card-top"><div class="icon-badge">🧹</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Shovels & Rakes</div>
+        <div class="brand-name">UnionTools</div>
+        <div class="made-in">Columbus, Ohio since 1907</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.homebyames.com/en-us/lg/uniontools/" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="office">
+    <div class="room-band">
+      <div class="room-emoji">🖊️</div>
+      <div class="room-title">Office</div>
+      <div class="room-count">10 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="notebooks journals shinola">
+        <div class="card-top"><div class="icon-badge">📓</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Notebooks & Journals</div>
+        <div class="brand-name">Shinola</div>
+        <div class="made-in">Detroit-based, US-sourced components</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher · ~$14&ndash;30</span><a class="shop-btn" href="https://www.shinola.com/collections/stationery" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pens karas kustoms">
+        <div class="card-top"><div class="icon-badge">🖊️</div><span class="state-pill">AZ</span></div>
+        <div class="item-name">Machined Metal Pens</div>
+        <div class="brand-name">Karas Kustoms</div>
+        <div class="made-in">Designed & machined in Mesa, Arizona</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher · ~$60&ndash;100</span><a class="shop-btn" href="https://karaskustoms.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pens bic">
+        <div class="card-top"><div class="icon-badge">🖊️</div><span class="state-pill">CT</span></div>
+        <div class="item-name">Ballpoint Pens</div>
+        <div class="brand-name">BIC</div>
+        <div class="made-in">Milford, Connecticut</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.bicworld.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="glue elmers">
+        <div class="card-top"><div class="icon-badge">🧴</div><span class="state-pill">OH</span></div>
+        <div class="item-name">School Glue</div>
+        <div class="brand-name">Elmer's</div>
+        <div class="made-in">Columbus, Ohio</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.elmers.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="crayons crayola">
+        <div class="card-top"><div class="icon-badge">🖍️</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Crayons</div>
+        <div class="brand-name">Crayola</div>
+        <div class="made-in">Easton, Pennsylvania since 1903</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.crayola.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="sticky notes post-it 3m">
+        <div class="card-top"><div class="icon-badge">🗒️</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Sticky Notes</div>
+        <div class="brand-name">Post-it (3M)</div>
+        <div class="made-in">Invented and still made by 3M, Maplewood, Minnesota</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.post-it.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="stapler oregon stapler">
+        <div class="card-top"><div class="icon-badge">📎</div><span class="state-pill">OR</span></div>
+        <div class="item-name">Desktop Stapler</div>
+        <div class="brand-name">The Oregon Stapler</div>
+        <div class="made-in">Built in America, Oregon</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://praxxispro.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pen fisher space pen">
+        <div class="card-top"><div class="icon-badge">🖋️</div><span class="state-pill">NV</span></div>
+        <div class="item-name">Pressurized Space Pen</div>
+        <div class="brand-name">Fisher Space Pen</div>
+        <div class="made-in">Boulder City, Nevada — flown on every NASA crewed mission since 1968</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same · ~$20&ndash;40</span><a class="shop-btn" href="https://www.spacepen.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="engineering tools starrett">
+        <div class="card-top"><div class="icon-badge">📐</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Precision Rulers, Calipers & Dividers</div>
+        <div class="brand-name">Starrett</div>
+        <div class="made-in">Athol, Massachusetts since 1880 — check the "Made in USA" flag vs. "Global Series" per item on their site</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.starrett.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="wood pencils musgrave">
+        <div class="card-top"><div class="icon-badge">✏️</div><span class="state-pill">TN</span></div>
+        <div class="item-name">Wood Pencils</div>
+        <div class="brand-name">Musgrave Pencil Co.</div>
+        <div class="made-in">Shelbyville, Tennessee for over 100 years</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://musgravepencil.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="pantry">
+    <div class="room-band">
+      <div class="room-emoji">🥨</div>
+      <div class="room-title">Pantry & Snacks</div>
+      <div class="room-count">114 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="chocolate hersheys">
+        <div class="card-top"><div class="icon-badge">🍫</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Chocolate & Candy</div>
+        <div class="brand-name">Hershey's</div>
+        <div class="made-in">Three plants in Hershey, PA since 1894</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.hersheyland.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ginger ale vernors">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Ginger Soda</div>
+        <div class="brand-name">Vernors</div>
+        <div class="made-in">Born in Detroit 1866, flagship plant in Holland, MI</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.vernors.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="almonds blue diamond">
+        <div class="card-top"><div class="icon-badge">🌰</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Almonds</div>
+        <div class="brand-name">Blue Diamond Growers</div>
+        <div class="made-in">Grower co-op HQ in Sacramento, CA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.bluediamond.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pistachios wonderful">
+        <div class="card-top"><div class="icon-badge">🥜</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Pistachios</div>
+        <div class="brand-name">Wonderful Pistachios</div>
+        <div class="made-in">100,000+ acres in California's Central Valley</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.wonderfulpistachios.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="popcorn jolly time">
+        <div class="card-top"><div class="icon-badge">🍿</div><span class="state-pill">IA</span></div>
+        <div class="item-name">Popcorn</div>
+        <div class="brand-name">Jolly Time</div>
+        <div class="made-in">Family-owned in Sioux City, Iowa since 1914</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.jollytime.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="potato chips better made">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Potato Chips</div>
+        <div class="brand-name">Better Made</div>
+        <div class="made-in">Detroit, Michigan since 1930</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://bettermade.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="cereal general mills cheerios">
+        <div class="card-top"><div class="icon-badge">🥣</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Cheerios & Cereal</div>
+        <div class="brand-name">General Mills</div>
+        <div class="made-in">Headquartered in Minneapolis since 1928</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.generalmills.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chocolate ghirardelli">
+        <div class="card-top"><div class="icon-badge">🍫</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Premium Chocolate</div>
+        <div class="brand-name">Ghirardelli</div>
+        <div class="made-in">San Francisco chocolate maker since 1852</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Slightly higher</span><a class="shop-btn" href="https://www.ghirardelli.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="jam jelly smuckers">
+        <div class="card-top"><div class="icon-badge">🍓</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Jam & Jelly</div>
+        <div class="brand-name">Smucker's</div>
+        <div class="made-in">Orrville, Ohio since 1897</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.smuckers.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pretzels snyders of hanover">
+        <div class="card-top"><div class="icon-badge">🥨</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Pretzels</div>
+        <div class="brand-name">Snyder's of Hanover</div>
+        <div class="made-in">Hanover, Pennsylvania since 1909</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.snydersofhanover.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="honey sue bee">
+        <div class="card-top"><div class="icon-badge">🍯</div><span class="state-pill">IA</span></div>
+        <div class="item-name">Honey</div>
+        <div class="brand-name">Sue Bee</div>
+        <div class="made-in">Beekeeper-owned co-op, Sioux City, Iowa</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.suebee.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ketchup heinz">
+        <div class="card-top"><div class="icon-badge">🍅</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Ketchup</div>
+        <div class="brand-name">Heinz</div>
+        <div class="made-in">US ketchup made in Fremont, OH & Muscatine, IA</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.heinz.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="mustard frenchs">
+        <div class="card-top"><div class="icon-badge">🌭</div><span class="state-pill">MO</span></div>
+        <div class="item-name">Yellow Mustard</div>
+        <div class="brand-name">French's</div>
+        <div class="made-in">Manufactured in Springfield, Missouri</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.frenchs.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="mayonnaise dukes">
+        <div class="card-top"><div class="icon-badge">🥪</div><span class="state-pill">SC</span></div>
+        <div class="item-name">Mayonnaise</div>
+        <div class="brand-name">Duke's</div>
+        <div class="made-in">Made in Mauldin, South Carolina since 1917</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://dukesmayo.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="coffee folgers">
+        <div class="card-top"><div class="icon-badge">☕</div><span class="state-pill">LA</span></div>
+        <div class="item-name">Ground Coffee</div>
+        <div class="brand-name">Folgers</div>
+        <div class="made-in">Roasted in New Orleans, Louisiana since 1960</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.folgerscoffee.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="baking soda arm hammer">
+        <div class="card-top"><div class="icon-badge">🧂</div><span class="state-pill">WY</span></div>
+        <div class="item-name">Baking Soda</div>
+        <div class="brand-name">Arm & Hammer</div>
+        <div class="made-in">Sourced from natural trona deposits mined in Green River, Wyoming</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.armandhammer.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="borax 20 mule team">
+        <div class="card-top"><div class="icon-badge">🧂</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Laundry Booster</div>
+        <div class="brand-name">20 Mule Team Borax</div>
+        <div class="made-in">Mined in Boron, California since 1891</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.20muleteamlaundry.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="salt morton">
+        <div class="card-top"><div class="icon-badge">🧂</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Table Salt</div>
+        <div class="brand-name">Morton Salt</div>
+        <div class="made-in">Mined in Grand Saline, Texas</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.mortonsalt.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="sugar domino">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Cane Sugar</div>
+        <div class="brand-name">Domino Sugar</div>
+        <div class="made-in">Historic refinery in Yonkers, New York</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.dominosugar.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="peanut butter jif">
+        <div class="card-top"><div class="icon-badge">🥜</div><span class="state-pill">KY</span></div>
+        <div class="item-name">Peanut Butter</div>
+        <div class="brand-name">Jif</div>
+        <div class="made-in">Lexington, Kentucky</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.jif.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="candy mms mars">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">NJ</span></div>
+        <div class="item-name">M&M's & Chocolate Candy</div>
+        <div class="brand-name">Mars Wrigley</div>
+        <div class="made-in">Hackettstown, New Jersey</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.mars.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="candy jelly belly">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Gourmet Jelly Beans</div>
+        <div class="brand-name">Jelly Belly</div>
+        <div class="made-in">Fairfield, California since 1976</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.jellybelly.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="chips wise">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Potato Chips</div>
+        <div class="brand-name">Wise</div>
+        <div class="made-in">Berwick, Pennsylvania since 1921</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://wisesnacks.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="beer coors">
+        <div class="card-top"><div class="icon-badge">🍺</div><span class="state-pill">CO</span></div>
+        <div class="item-name">Lager Beer</div>
+        <div class="brand-name">Coors</div>
+        <div class="made-in">Golden, Colorado since 1873</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.coors.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="beer sam adams">
+        <div class="card-top"><div class="icon-badge">🍺</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Craft Beer</div>
+        <div class="brand-name">Samuel Adams (Boston Beer Co.)</div>
+        <div class="made-in">Boston, Massachusetts since 1984</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.samueladams.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="cereal kelloggs">
+        <div class="card-top"><div class="icon-badge">🥣</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Corn Flakes & Cereal</div>
+        <div class="brand-name">Kellogg's</div>
+        <div class="made-in">Founded and long-manufactured in Battle Creek, Michigan</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.kelloggs.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="cheese cabot creamery">
+        <div class="card-top"><div class="icon-badge">🧀</div><span class="state-pill">VT</span></div>
+        <div class="item-name">Cheddar Cheese</div>
+        <div class="brand-name">Cabot Creamery</div>
+        <div class="made-in">Farmer-owned cooperative, Cabot, Vermont since 1919</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.cabotcheese.coop" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="butter land o lakes">
+        <div class="card-top"><div class="icon-badge">🧈</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Butter</div>
+        <div class="brand-name">Land O'Lakes</div>
+        <div class="made-in">Farmer-owned cooperative headquartered in Arden Hills, Minnesota</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.landolakes.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="cranberry juice ocean spray">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Cranberry Juice</div>
+        <div class="brand-name">Ocean Spray</div>
+        <div class="made-in">Grower-owned cooperative, Lakeville-Middleboro, Massachusetts</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.oceanspray.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="grape juice welchs">
+        <div class="card-top"><div class="icon-badge">🍇</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Grape Juice</div>
+        <div class="brand-name">Welch's</div>
+        <div class="made-in">Concord grapes processed in North East, Pennsylvania</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.welchs.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="hot dogs nathans famous">
+        <div class="card-top"><div class="icon-badge">🌭</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Beef Hot Dogs</div>
+        <div class="brand-name">Nathan's Famous</div>
+        <div class="made-in">Coney Island, New York since 1916</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.nathansfamous.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="deli meat boars head">
+        <div class="card-top"><div class="icon-badge">🥓</div><span class="state-pill">FL</span></div>
+        <div class="item-name">Deli Meats</div>
+        <div class="brand-name">Boar's Head</div>
+        <div class="made-in">Sarasota, Florida headquartered, multiple US plants</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.boarshead.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+      <div class="card" data-name="beer yuengling">
+        <div class="card-top"><div class="icon-badge">🍺</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Lager Beer</div>
+        <div class="brand-name">Yuengling</div>
+        <div class="made-in">Pottsville, PA — oldest brewery in the US, since 1829</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.yuengling.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="popcorn garrett">
+        <div class="card-top"><div class="icon-badge">🍿</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Cheese & Caramel Popcorn Mix</div>
+        <div class="brand-name">Garrett Popcorn</div>
+        <div class="made-in">Chicago original since 1949</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.garrettpopcorn.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy goo goo cluster">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">TN</span></div>
+        <div class="item-name">Marshmallow & Peanut Cluster</div>
+        <div class="brand-name">Goo Goo Cluster</div>
+        <div class="made-in">Nashville, made since 1912</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://googoo.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="snack cake tastykake">
+        <div class="card-top"><div class="icon-badge">🧁</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Butterscotch Krimpets</div>
+        <div class="brand-name">Tastykake</div>
+        <div class="made-in">Philadelphia bakery since 1914</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.tastykake.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chili skyline">
+        <div class="card-top"><div class="icon-badge">🍝</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Cincinnati-Style Chili</div>
+        <div class="brand-name">Skyline Chili</div>
+        <div class="made-in">Cincinnati original since 1949</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.skylinechili.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream sandwich its-it">
+        <div class="card-top"><div class="icon-badge">🍨</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Oatmeal Cookie Ice Cream Sandwich</div>
+        <div class="brand-name">It's-It</div>
+        <div class="made-in">San Francisco original since 1928</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.itsiticecream.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips utz carolina bbq">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Carolina BBQ Potato Chips</div>
+        <div class="brand-name">Utz</div>
+        <div class="made-in">Hanover, Pennsylvania since 1921</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.utz.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda cheerwine">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">NC</span></div>
+        <div class="item-name">Cherry-Flavored Soft Drink</div>
+        <div class="brand-name">Cheerwine</div>
+        <div class="made-in">Salisbury, North Carolina since 1917</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.cheerwine.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda faygo redpop">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Redpop Strawberry Soda</div>
+        <div class="brand-name">Faygo</div>
+        <div class="made-in">Detroit-born soda since 1907</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.faygo.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream blue bell">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Homemade Vanilla Ice Cream</div>
+        <div class="brand-name">Blue Bell</div>
+        <div class="made-in">Brenham, Texas since 1907</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.bluebell.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream graeters">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Black Raspberry Chocolate Chip</div>
+        <div class="brand-name">Graeter's</div>
+        <div class="made-in">French-pot style, small-batch Cincinnati</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.graeters.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream jenis">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Brambleberry Crisp Ice Cream</div>
+        <div class="brand-name">Jeni's</div>
+        <div class="made-in">Columbus, Ohio splendid ice creams</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://jenis.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream salt straw">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">OR</span></div>
+        <div class="item-name">Sea Salt with Caramel Ribbons</div>
+        <div class="brand-name">Salt & Straw</div>
+        <div class="made-in">Portland, Oregon since 2011</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.saltandstraw.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips herrs">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Fire Roasted Sweet Corn Chips</div>
+        <div class="brand-name">Herr's</div>
+        <div class="made-in">Nottingham, Pennsylvania since 1946</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.herrs.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips middleswarth">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Bar-B-Q Kettle Chips</div>
+        <div class="brand-name">Middleswarth</div>
+        <div class="made-in">Central Pennsylvania kettle chips</div>
+        <div class="verify-status verified">✅ Verified — active shop confirmed April 2026, Middleburg PA plant</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Middleswarth+chips+Pennsylvania" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips grippos">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Bar-B-Q Potato Chips</div>
+        <div class="brand-name">Grippo's</div>
+        <div class="made-in">Cincinnati, Ohio since 1933</div>
+        <div class="verify-status verified">✅ Verified — thriving, official chip of Reds/Bengals, acquired Ballreich's in 2023</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.grippos.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips mikesells">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Groovy Potato Chips</div>
+        <div class="brand-name">Mike-sell's</div>
+        <div class="made-in">Dayton, Ohio — oldest US chip company, 1910</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://mikesells.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips old dutch">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">MN</span></div>
+        <div class="item-name">Original Potato Chips</div>
+        <div class="brand-name">Old Dutch</div>
+        <div class="made-in">St. Paul, Minnesota since 1934</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.olddutch.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips tims cascade">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">WA</span></div>
+        <div class="item-name">Jalapeño Potato Chips</div>
+        <div class="brand-name">Tim's Cascade</div>
+        <div class="made-in">Auburn, Washington, Pacific Northwest chips</div>
+        <div class="verify-status flagged">⚠️ Flagged — now a subsidiary of Utz Brands since 2019, still made in Algona, WA</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.timschips.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="nuts mauna loa">
+        <div class="card-top"><div class="icon-badge">🥜</div><span class="state-pill">HI</span></div>
+        <div class="item-name">Dry Roasted Macadamia Nuts</div>
+        <div class="brand-name">Mauna Loa</div>
+        <div class="made-in">Hilo, Hawaii macadamia nuts since 1946</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.maunaloa.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda ale8one">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">KY</span></div>
+        <div class="item-name">Ginger-Citrus Soft Drink</div>
+        <div class="brand-name">Ale-8-One</div>
+        <div class="made-in">Winchester, Kentucky since 1926</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://ale8one.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda blenheim">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">SC</span></div>
+        <div class="item-name">Spicy Hot Ginger Ale</div>
+        <div class="brand-name">Blenheim</div>
+        <div class="made-in">Hamer, South Carolina since 1903</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Blenheim+ginger+ale+South+Carolina" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda big red">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Cream Soda</div>
+        <div class="brand-name">Big Red</div>
+        <div class="made-in">Waco, Texas since 1937</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://bigredsoda.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="syrup foxs ubet">
+        <div class="card-top"><div class="icon-badge">🍫</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Chocolate Syrup for Egg Creams</div>
+        <div class="brand-name">Fox's U-Bet</div>
+        <div class="made-in">Brooklyn, New York since 1900</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.foxsubet.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda dr browns">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Cel-Ray Celery Soda</div>
+        <div class="brand-name">Dr. Brown's</div>
+        <div class="made-in">New York classic deli soda since 1869</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Dr+Brown%27s+Cel-Ray+soda" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="donuts entenmanns">
+        <div class="card-top"><div class="icon-badge">🍩</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Rich Frosted Chocolate Donuts</div>
+        <div class="brand-name">Entenmann's</div>
+        <div class="made-in">Bay Shore, Long Island, NY since 1898</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.entenmanns.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="snack cake drakes">
+        <div class="card-top"><div class="icon-badge">🧁</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Ring Dings Chocolate Cakes</div>
+        <div class="brand-name">Drake's</div>
+        <div class="made-in">Founded in Brooklyn, New York, 1896</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.drakescakes.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pie table talk">
+        <div class="card-top"><div class="icon-badge">🥧</div><span class="state-pill">MA</span></div>
+        <div class="item-name">4-Inch Baked Apple Pie</div>
+        <div class="brand-name">Table Talk</div>
+        <div class="made-in">Worcester, Massachusetts since 1924</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://tabletalkpies.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy fowlers">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Sponge Candy</div>
+        <div class="brand-name">Fowler's</div>
+        <div class="made-in">Buffalo, New York sponge candy tradition</div>
+        <div class="verify-status verified">✅ Verified — active 2026, 5-6 retail locations in Western NY</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://fowlerschocolates.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream perrys">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Sponge Candy Ice Cream</div>
+        <div class="brand-name">Perry's</div>
+        <div class="made-in">Akron, New York since 1918</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.perrysicecream.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="custard abbotts">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Frozen Custard</div>
+        <div class="brand-name">Abbott's</div>
+        <div class="made-in">Rochester, New York since 1902</div>
+        <div class="verify-status verified">✅ Verified — active 2026 per multiple current reviews</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.abbottscustard.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sandwich primanti">
+        <div class="card-top"><div class="icon-badge">🥪</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Sandwich Sauce & Slaw Mix</div>
+        <div class="brand-name">Primanti Bros.</div>
+        <div class="made-in">Pittsburgh original since 1933</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://primantibros.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy sarris">
+        <div class="card-top"><div class="icon-badge">🍫</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Chocolate Covered Pretzels</div>
+        <div class="brand-name">Sarris Candies</div>
+        <div class="made-in">Canonsburg, Pennsylvania since 1960</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://sarriscandies.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda green river">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">WI</span></div>
+        <div class="item-name">Lime-Flavored Soda</div>
+        <div class="brand-name">Green River</div>
+        <div class="made-in">Invented in Chicago 1919, but now brewed by Sprecher Brewing Co. in Glendale, Wisconsin since 2021</div>
+        <div class="verify-status verified">✅ Verified & corrected — was listed as IL, actually made in WI now</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://sprecherbrewery.com/collections/green-river" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="cookies maurice lenell">
+        <div class="card-top"><div class="icon-badge">🍪</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Pinwheel Jelly Cookies</div>
+        <div class="brand-name">Maurice Lenell</div>
+        <div class="made-in">Chicago bakery since 1935</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Maurice+Lenell+cookies+Chicago" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips vitners">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Crunchy Kurlz</div>
+        <div class="brand-name">Vitner's</div>
+        <div class="made-in">Chicago snack maker since 1913</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Vitner%27s+snacks+Chicago" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips jays">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">IL</span></div>
+        <div class="item-name">O-Ke-Doke Cheese Corn</div>
+        <div class="brand-name">Jay's</div>
+        <div class="made-in">Chicago since 1927</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Jay%27s+O-Ke-Doke+Chicago" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="popcorn cretors">
+        <div class="card-top"><div class="icon-badge">🍿</div><span class="state-pill">IL</span></div>
+        <div class="item-name">Cheese & Caramel Popcorn Mix</div>
+        <div class="brand-name">Cretors</div>
+        <div class="made-in">Chicago — invented the caramel corn machine, 1885</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.cretors.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy cheris desert harvest">
+        <div class="card-top"><div class="icon-badge">🌵</div><span class="state-pill">AZ</span></div>
+        <div class="item-name">Prickly Pear Cactus Candy</div>
+        <div class="brand-name">Cheri's Desert Harvest</div>
+        <div class="made-in">Tucson, Arizona cactus candy</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://cherisdesertharvest.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="crackers toms snacks">
+        <div class="card-top"><div class="icon-badge">🥜</div><span class="state-pill">GA</span></div>
+        <div class="item-name">Toasted Peanut Butter Crackers</div>
+        <div class="brand-name">Tom's Snacks</div>
+        <div class="made-in">Columbus, Georgia since 1925</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Tom%27s+peanut+butter+crackers+Georgia" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips golden flake sweet heat">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">AL</span></div>
+        <div class="item-name">Sweet Heat Barbecue Chips</div>
+        <div class="brand-name">Golden Flake</div>
+        <div class="made-in">Birmingham, Alabama since 1923</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.goldenflake.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="tea milos">
+        <div class="card-top"><div class="icon-badge">🍵</div><span class="state-pill">AL</span></div>
+        <div class="item-name">Famous Sweet Tea</div>
+        <div class="brand-name">Milo's</div>
+        <div class="made-in">Birmingham, Alabama since 1946</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://milostea.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sandwich runza">
+        <div class="card-top"><div class="icon-badge">🥪</div><span class="state-pill">NE</span></div>
+        <div class="item-name">Frozen Beef & Cabbage Sandwich</div>
+        <div class="brand-name">Runza</div>
+        <div class="made-in">Nebraska's official state sandwich chain</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.runza.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="taffy shrivers">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">NJ</span></div>
+        <div class="item-name">Salt Water Taffy</div>
+        <div class="brand-name">Shriver's</div>
+        <div class="made-in">Ocean City, New Jersey boardwalk since 1898</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://shrivers.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="popcorn fishers">
+        <div class="card-top"><div class="icon-badge">🍿</div><span class="state-pill">MD</span></div>
+        <div class="item-name">Caramel Popcorn</div>
+        <div class="brand-name">Fisher's</div>
+        <div class="made-in">Ocean City, Maryland boardwalk since 1925</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.fisherspopcorn.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="cookies berger">
+        <div class="card-top"><div class="icon-badge">🍪</div><span class="state-pill">MD</span></div>
+        <div class="item-name">Fudge-Topped Shortbread Cookies</div>
+        <div class="brand-name">Berger Cookies</div>
+        <div class="made-in">Baltimore, Maryland since 1835</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.bergercookies.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="cookies otterbeins">
+        <div class="card-top"><div class="icon-badge">🍪</div><span class="state-pill">MD</span></div>
+        <div class="item-name">Bakery Crisp Sugar Cookies</div>
+        <div class="brand-name">Otterbein's</div>
+        <div class="made-in">Baltimore, Maryland since 1881</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Otterbein%27s+cookies+Baltimore" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips martins">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Waffle Style Potato Chips</div>
+        <div class="brand-name">Martin's</div>
+        <div class="made-in">Thomasville, Pennsylvania since 1971</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.martinschips.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips gibbles">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Lard-Fried Potato Chips</div>
+        <div class="brand-name">Gibble's</div>
+        <div class="made-in">Cumberland County, Pennsylvania since 1938</div>
+        <div class="verify-status flagged">⚠️ Flagged — sold, closed in 2013, revived by new owners 2014; current status unconfirmed</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.gibbles.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips dieffenbachs">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Sweet Potato Chips</div>
+        <div class="brand-name">Dieffenbach's</div>
+        <div class="made-in">Womelsdorf, Pennsylvania since 1964</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.dpotatochips.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pretzels sturgis">
+        <div class="card-top"><div class="icon-badge">🥨</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Little Ones Hard Pretzels</div>
+        <div class="brand-name">Sturgis</div>
+        <div class="made-in">Reading, Pennsylvania pretzel bakery</div>
+        <div class="verify-status verified">✅ Verified — active April 2026 per CBS Philadelphia feature</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Sturgis+pretzels+Reading+PA" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips ballreichs">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Marcelled Potato Chips</div>
+        <div class="brand-name">Ballreich's</div>
+        <div class="made-in">Tiffin, Ohio since 1920</div>
+        <div class="verify-status flagged">⚠️ Flagged — acquired by Grippo's in 2023, brand maintained but no longer independent</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://ballreich.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips conns">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Salt & Vinegar Potato Chips</div>
+        <div class="brand-name">Conn's</div>
+        <div class="made-in">Zanesville, Ohio potato chips</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Conn%27s+potato+chips+Ohio" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips sterzings">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">WV</span></div>
+        <div class="item-name">Original Blue Bag Potato Chips</div>
+        <div class="brand-name">Sterzing's</div>
+        <div class="made-in">Burlington, West Virginia since 1954</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://sterzingschips.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pizza happy joes">
+        <div class="card-top"><div class="icon-badge">🍕</div><span class="state-pill">IA</span></div>
+        <div class="item-name">Taco Joe Pizza</div>
+        <div class="brand-name">Happy Joe's</div>
+        <div class="made-in">Davenport, Iowa pizza chain since 1972</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.happyjoes.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pretzels dots">
+        <div class="card-top"><div class="icon-badge">🥨</div><span class="state-pill">ND</span></div>
+        <div class="item-name">Homestyle Seasoned Pretzels</div>
+        <div class="brand-name">Dot's Pretzels</div>
+        <div class="made-in">Velva, North Dakota since 1980s</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://dotspretzels.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="mustard beaver brand">
+        <div class="card-top"><div class="icon-badge">🌭</div><span class="state-pill">OR</span></div>
+        <div class="item-name">Sweet Hot Mustard</div>
+        <div class="brand-name">Beaver Brand</div>
+        <div class="made-in">Portland, Oregon since 1929</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://beaverbrandcondiments.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips juanitas">
+        <div class="card-top"><div class="icon-badge">🌽</div><span class="state-pill">OR</span></div>
+        <div class="item-name">Original Tortilla Chips</div>
+        <div class="brand-name">Juanita's</div>
+        <div class="made-in">Wood Village, Oregon since 1970s</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Juanita%27s+tortilla+chips+Oregon" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy aplets cotlets">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">WA</span></div>
+        <div class="item-name">Walnut Fruit Confections</div>
+        <div class="brand-name">Liberty Orchards</div>
+        <div class="made-in">Cashmere, Washington since 1920</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://libertyorchards.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy chukar cherries">
+        <div class="card-top"><div class="icon-badge">🍒</div><span class="state-pill">WA</span></div>
+        <div class="item-name">Chocolate Covered Dried Cherries</div>
+        <div class="brand-name">Chukar Cherries</div>
+        <div class="made-in">Prosser, Washington since 1988</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://chukar.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy jelly belly">
+        <div class="card-top"><div class="icon-badge">🍬</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Gourmet Jelly Beans</div>
+        <div class="brand-name">Jelly Belly</div>
+        <div class="made-in">Fairfield, California since 1976</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.jellybelly.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="candy sees">
+        <div class="card-top"><div class="icon-badge">🍫</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Milk Chocolate Truffles</div>
+        <div class="brand-name">See's Candies</div>
+        <div class="made-in">South San Francisco, California since 1921</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.sees.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bar clif">
+        <div class="card-top"><div class="icon-badge">🍫</div><span class="state-pill">CA</span></div>
+        <div class="item-name">Chocolate Chip Energy Bar</div>
+        <div class="brand-name">Clif Bar</div>
+        <div class="made-in">Emeryville, CA HQ; baked at their Twin Falls, ID plant</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.clifbar.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips kettle brand">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">OR</span></div>
+        <div class="item-name">Kettle-Cooked Potato Chips</div>
+        <div class="brand-name">Kettle Brand</div>
+        <div class="made-in">Salem, Oregon since 1978</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.kettlebrand.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="cheese curls snyders berlin">
+        <div class="card-top"><div class="icon-badge">🧀</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Cheese Curls</div>
+        <div class="brand-name">Snyder's of Berlin</div>
+        <div class="made-in">Western Pennsylvania since 1908</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Snyder%27s+of+Berlin+cheese+curls" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ham isalys">
+        <div class="card-top"><div class="icon-badge">🥪</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Chipped Chopped Ham</div>
+        <div class="brand-name">Isaly's</div>
+        <div class="made-in">Pittsburgh deli tradition since 1902</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Isaly%27s+chipped+ham+Pittsburgh" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="pastry oakmont bakery">
+        <div class="card-top"><div class="icon-badge">🥐</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Chocolate Pączki</div>
+        <div class="brand-name">Oakmont Bakery</div>
+        <div class="made-in">Oakmont, Pittsburgh-area bakery</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.oakmontbakery.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream yuenglings">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Black Raspberry Ice Cream</div>
+        <div class="brand-name">Yuengling's Ice Cream</div>
+        <div class="made-in">Same Yuengling family, Pennsylvania</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.yuenglingsicecream.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ice cream turkey hill">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">PA</span></div>
+        <div class="item-name">Choco Mint Chip Ice Cream</div>
+        <div class="brand-name">Turkey Hill</div>
+        <div class="made-in">Conestoga, Lancaster County, PA since 1931</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.turkeyhill.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sandwich byrne dairy">
+        <div class="card-top"><div class="icon-badge">🍦</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Cookiewich Ice Cream Sandwich</div>
+        <div class="brand-name">Byrne Dairy</div>
+        <div class="made-in">Syracuse, New York since 1933</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://byrnedairy.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sauce dinosaur bbq">
+        <div class="card-top"><div class="icon-badge">🍖</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Sensational Slathering Sauce</div>
+        <div class="brand-name">Dinosaur Bar-B-Que</div>
+        <div class="made-in">Syracuse, New York since 1988</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://dinosaurbarbque.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="hotdogs sahlens">
+        <div class="card-top"><div class="icon-badge">🌭</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Smokehouse Hot Dogs</div>
+        <div class="brand-name">Sahlen's</div>
+        <div class="made-in">Buffalo, New York since 1869</div>
+        <div class="verify-status verified">✅ Verified — 156+ years, same family, sold across 15+ states</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://sahlens.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="hotdogs zweigles">
+        <div class="card-top"><div class="icon-badge">🌭</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Pop Open White Hots</div>
+        <div class="brand-name">Zweigle's</div>
+        <div class="made-in">Rochester, New York since 1880</div>
+        <div class="verify-status verified">✅ Verified — 5th-generation family owned, active facility expansion confirmed</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.zweigles.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sauce anchor bar">
+        <div class="card-top"><div class="icon-badge">🍗</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Original Buffalo Wing Sauce</div>
+        <div class="brand-name">Anchor Bar</div>
+        <div class="made-in">Buffalo, NY — birthplace of the Buffalo wing, 1964</div>
+        <div class="verify-status verified">✅ Verified — 18 locations as of 2026, sauce sold at Tops/Wegmans</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://anchorbar.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sauce duffs">
+        <div class="card-top"><div class="icon-badge">🍗</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Char-BBQ Wing Sauce</div>
+        <div class="brand-name">Duff's</div>
+        <div class="made-in">Buffalo, New York wing sauce</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Duff%27s+wing+sauce+Buffalo" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="eggnog hood">
+        <div class="card-top"><div class="icon-badge">🥛</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Golden Eggnog</div>
+        <div class="brand-name">Hood</div>
+        <div class="made-in">Boston, Massachusetts dairy since 1846</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.hood.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="soda moxie">
+        <div class="card-top"><div class="icon-badge">🥤</div><span class="state-pill">ME</span></div>
+        <div class="item-name">Distinctive Elixir Soda</div>
+        <div class="brand-name">Moxie</div>
+        <div class="made-in">Maine — one of the oldest mass-produced sodas in the US</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Moxie+soda+Maine" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="chips humpty dumpty">
+        <div class="card-top"><div class="icon-badge">🥔</div><span class="state-pill">ME</span></div>
+        <div class="item-name">All-Dressed Potato Chips</div>
+        <div class="brand-name">Humpty Dumpty</div>
+        <div class="made-in">Scarborough, Maine since 1954</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.google.com/search?q=Humpty+Dumpty+chips+Maine" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="coffee new england coffee">
+        <div class="card-top"><div class="icon-badge">☕</div><span class="state-pill">MA</span></div>
+        <div class="item-name">Blueberry Cobbler Medium Roast</div>
+        <div class="brand-name">New England Coffee</div>
+        <div class="made-in">Boston, Massachusetts since 1916</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://newenglandcoffee.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="crab cakes phillips">
+        <div class="card-top"><div class="icon-badge">🦀</div><span class="state-pill">MD</span></div>
+        <div class="item-name">Maryland Style Crab Cakes</div>
+        <div class="brand-name">Phillips</div>
+        <div class="made-in">Baltimore, Maryland since 1956</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.phillipsfoods.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="popcorn buc ees">
+        <div class="card-top"><div class="icon-badge">🍿</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Beaver Nuggets Caramel Corn</div>
+        <div class="brand-name">Buc-ee's</div>
+        <div class="made-in">Texas convenience-store chain original snack</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.buc-ees.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="ketchup whataburger">
+        <div class="card-top"><div class="icon-badge">🍅</div><span class="state-pill">TX</span></div>
+        <div class="item-name">Fancy Ketchup</div>
+        <div class="brand-name">Whataburger</div>
+        <div class="made-in">Corpus Christi, Texas fast-food chain condiment</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://whataburger.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="room" data-room="furniture">
+    <div class="room-band">
+      <div class="room-emoji">🪑</div>
+      <div class="room-title">Furniture</div>
+      <div class="room-count">10 items</div>
+    </div>
+    <div class="grid">
+
+      <div class="card" data-name="furniture american wood">
+        <div class="card-top"><div class="icon-badge">🪑</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Solid Wood Furniture</div>
+        <div class="brand-name">American Wood</div>
+        <div class="made-in">Handcrafted by artisans in Michigan, Indiana & Ohio</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://americanwood.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="furniture vermont woods studios">
+        <div class="card-top"><div class="icon-badge">🪑</div><span class="state-pill">VT</span></div>
+        <div class="item-name">Solid Wood Furniture</div>
+        <div class="brand-name">Vermont Woods Studios</div>
+        <div class="made-in">Handcrafted in Vermont since 2005</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://vermontwoodsstudios.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sofa floyd">
+        <div class="card-top"><div class="icon-badge">🛋️</div><span class="state-pill">MI</span></div>
+        <div class="item-name">Modern Sofas & Sectionals</div>
+        <div class="brand-name">FLOYD</div>
+        <div class="made-in">Designed and built in Detroit, Michigan</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://floydhome.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="sofa sabai">
+        <div class="card-top"><div class="icon-badge">🛋️</div><span class="state-pill">NC</span></div>
+        <div class="item-name">Sustainable Sofas & Ottomans</div>
+        <div class="brand-name">Sabai</div>
+        <div class="made-in">North Carolina, FSC-certified wood frames</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.sabaidesign.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="bedroom furniture vaughan bassett">
+        <div class="card-top"><div class="icon-badge">🛏️</div><span class="state-pill">VA</span></div>
+        <div class="item-name">Bedroom Furniture</div>
+        <div class="brand-name">Vaughan-Bassett</div>
+        <div class="made-in">Galax, Virginia — family-owned since 1919, 100% US-made</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.vaughan-bassett.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="furniture stickley">
+        <div class="card-top"><div class="icon-badge">🪑</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Arts & Crafts Furniture</div>
+        <div class="brand-name">Stickley</div>
+        <div class="made-in">Manlius, New York since 1900</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.stickley.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="outdoor furniture polywood">
+        <div class="card-top"><div class="icon-badge">🪑</div><span class="state-pill">IN</span></div>
+        <div class="item-name">Adirondack Chairs & Outdoor Furniture</div>
+        <div class="brand-name">POLYWOOD</div>
+        <div class="made-in">Syracuse, Indiana — made from recycled plastic lumber</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill same">Same</span><a class="shop-btn" href="https://www.polywoodoutdoor.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="outdoor furniture telescope casual">
+        <div class="card-top"><div class="icon-badge">🪑</div><span class="state-pill">NY</span></div>
+        <div class="item-name">Poolside & Dining Outdoor Furniture</div>
+        <div class="brand-name">Telescope Casual</div>
+        <div class="made-in">New York since 1903</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.telescopecasual.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="outdoor furniture berlin gardens">
+        <div class="card-top"><div class="icon-badge">🪑</div><span class="state-pill">OH</span></div>
+        <div class="item-name">Poly Lumber Outdoor Furniture</div>
+        <div class="brand-name">Berlin Gardens</div>
+        <div class="made-in">Handcrafted by Amish artisans in Ohio's Amish country</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.berlingardens.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+      <div class="card" data-name="outdoor furniture seaside casual">
+        <div class="card-top"><div class="icon-badge">🪑</div><span class="state-pill">RI</span></div>
+        <div class="item-name">Coastal Outdoor Furniture</div>
+        <div class="brand-name">Seaside Casual</div>
+        <div class="made-in">Made from Envirowood recycled material, Rhode Island</div>
+        <div class="verify-status unverified">⚠ Unverified this pass</div>
+        <div class="card-bottom"><span class="price-pill higher">Higher</span><a class="shop-btn" href="https://www.seasidecasual.com" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="no-results" id="noResults">No items match that search — try another word.</div>
+
+</main>
+
+<footer>
+  250 companies, 44 states, 1 anniversary · verify current manufacturing status before buying · built for America's 250th, 1776–2026
+</footer>
+
+<script>
+  const filterBtns = document.querySelectorAll('.chip');
+  const rooms = document.querySelectorAll('.room');
+  const searchBox = document.getElementById('searchBox');
+  const noResults = document.getElementById('noResults');
+  let activeFilter = 'all';
+
+  function applyFilters(){
+    const query = searchBox.value.trim().toLowerCase();
+    let anyVisible = false;
+
+    rooms.forEach(room => {
+      const roomMatches = activeFilter === 'all' || room.dataset.room === activeFilter;
+      let roomHasVisibleCard = false;
+
+      room.querySelectorAll('.card').forEach(card => {
+        const text = (card.dataset.name || '') + ' ' + card.textContent.toLowerCase();
+        const searchMatches = query === '' || text.toLowerCase().includes(query);
+        const show = roomMatches && searchMatches;
+        card.style.display = show ? '' : 'none';
+        if(show) roomHasVisibleCard = true;
+      });
+
+      room.style.display = roomHasVisibleCard ? '' : 'none';
+      if(roomHasVisibleCard) anyVisible = true;
+    });
+
+    noResults.style.display = anyVisible ? 'none' : 'block';
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  searchBox.addEventListener('input', applyFilters);
+</script>
+
+</body>
+</html>
